@@ -35,3 +35,17 @@ function formatoCLP(numero) {
 function normalizar(texto) {
     return texto.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "");
 }
+
+function obtenerPedidos() {
+    return JSON.parse(localStorage.getItem("pedidos")) || [];
+}
+
+function guardarPedidos(lista) {
+    localStorage.setItem("pedidos", JSON.stringify(lista));
+}
+
+function siguienteNumeroPedido() {
+    const numero = (Number(localStorage.getItem("ultimoPedido")) || 0) + 1;
+    localStorage.setItem("ultimoPedido", numero);
+    return numero;
+}

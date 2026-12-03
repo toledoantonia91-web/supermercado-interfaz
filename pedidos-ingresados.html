@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Pedidos Ingresados - Despensa del Valle</title>
+    <link rel="stylesheet" href="css/styles.css">
+</head>
+<body data-rol="user">
+<header>
+    <h1>Despensa del Valle</h1>
+    <button type="button" id="btn-logout" hidden>Cerrar sesión</button>
+    <nav>
+        <ul id="menu"></ul>
+    </nav>
+</header>
+
+<main>
+    <h2>Pedidos Ingresados</h2>
+
+    <div class="tabla-lista">
+        <table>
+            <thead>
+            <tr>
+                <th></th>
+                <th>Número pedido</th>
+                <th>Nombre completo</th>
+                <th>Correo</th>
+                <th>Teléfono</th>
+                <th>Total</th>
+            </tr>
+            </thead>
+            <tbody id="cuerpo-pedidos"></tbody>
+        </table>
+    </div>
+
+    <div class="acciones-tabla">
+        <button type="button" id="btn-editar">Editar</button>
+        <button type="button" id="btn-eliminar">Eliminar</button>
+    </div>
+
+    <p id="mensaje-lista"></p>
+</main>
+
+<footer>
+    <p>© 2026 Despensa del Valle. Todos los derechos reservados.</p>
+</footer>
+
+<dialog id="modal-eliminar">
+    <h2>Eliminar pedido</h2>
+    <p>¿Seguro que quieres eliminar el pedido seleccionado? Esta acción no se puede deshacer.</p>
+    <button id="cancelar-eliminar">Cancelar</button>
+    <button id="confirmar-eliminar">Sí, eliminar</button>
+</dialog>
+
+<script src="js/sesion.js"></script>
+<script src="js/datos.js"></script>
+<script src="js/pedidos-ingresados.js"></script>
+</body>
+</html>

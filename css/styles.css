@@ -102,3 +102,23 @@
     gap: 0.5rem;
     margin-top: 0.75rem;
 }
+.tabla-lista {
+    overflow-x: auto;
+    max-width: 1200px;
+}
+
+.tabla-lista table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+.tabla-lista th,
+.tabla-lista td {
+    padding: 0.5rem;
+    border-bottom: 1px solid #ccc;
+    text-align: left;
+}
+
+.tabla-lista thead th {
+    background-color: #e8f2ec;
+}

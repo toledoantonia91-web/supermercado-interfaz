@@ -219,7 +219,25 @@ function validarDetalle() {
 
     return hayCompleta && !hayErrores;
 }
+function recolectarDetalle() {
+    return obtenerFilas()
+        .filter(function (fila) { return fila.dataset.id; })
+        .map(function (fila) {
+            return {
+                idProducto: Number(fila.dataset.id),
+                producto: fila.querySelector(".producto").value,
+                cantidad: Number(fila.querySelector(".cantidad").value),
+                valorUnitario: Number(fila.dataset.valor),
+                valorVenta: Number(fila.dataset.venta)
+            };
+        });
+}
 
+function calcularTotal() {
+    return recolectarDetalle().reduce(function (suma, linea) {
+        return suma + linea.valorVenta;
+    }, 0);
+}
 /* ---------- Envío y botones ---------- */
 
 formulario.addEventListener("submit", function (evento) {
@@ -233,7 +251,25 @@ formulario.addEventListener("submit", function (evento) {
         modalError.showModal();
         return;
     }
-    mensaje.textContent = "Pedido válido. Falta guardarlo (siguiente paso).";
+
+    const pedido = {
+        numero: siguienteNumeroPedido(),
+        nombre: document.getElementById("nombre").value.trim(),
+        run: document.getElementById("run").value.trim(),
+        telefono: document.getElementById("telefono").value.trim(),
+        correo: document.getElementById("correo").value.trim(),
+        direccion: document.getElementById("direccion").value.trim(),
+        detalle: recolectarDetalle(),
+        total: calcularTotal()
+    };
+
+    const lista = obtenerPedidos();
+    lista.push(pedido);
+    guardarPedidos(lista);
+
+    formulario.reset();
+    reiniciarDetalle();
+    mensaje.textContent = "Pedido N° " + pedido.numero + " ingresado correctamente.";
 });
 
 document.getElementById("cerrar-error").addEventListener("click", function () {
