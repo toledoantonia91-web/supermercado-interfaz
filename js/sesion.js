@@ -38,4 +38,15 @@ function dibujarMenu() {
     }
 }
 
+function protegerVista() {
+    const rolRequerido = document.body.dataset.rol;
+    if (!rolRequerido) return;
+
+    const sesion = obtenerSesion();
+    if (!sesion || sesion.rol !== rolRequerido) {
+        window.location.replace("index.html");
+    }
+}
+
+protegerVista();
 dibujarMenu();

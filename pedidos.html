@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Pedidos - Despensa del Valle</title>
+    <link rel="stylesheet" href="css/styles.css">
+</head>
+<body data-rol="user">
+<header>
+    <h1>Despensa del Valle</h1>
+    <button type="button" id="btn-logout" hidden>Cerrar sesión</button>
+    <nav>
+        <ul id="menu"></ul>
+    </nav>
+</header>
+
+<main>
+    <h2>Pedidos</h2>
+
+    <form id="form-pedido" class="form-grid" novalidate>
+        <div class="campo">
+            <label for="nombre">Nombre completo</label>
+            <input type="text" id="nombre" maxlength="255">
+        </div>
+
+        <div class="campo">
+            <label for="run">RUN (ej: 12.345.678-K)</label>
+            <input type="text" id="run" maxlength="12">
+        </div>
+
+        <div class="campo">
+            <label for="telefono">Teléfono (ej: +56987654321)</label>
+            <input type="text" id="telefono" maxlength="12">
+        </div>
+
+        <div class="campo">
+            <label for="correo">Correo electrónico</label>
+            <input type="text" id="correo" maxlength="255">
+        </div>
+
+        <div class="campo campo-ancho">
+            <label for="direccion">Dirección</label>
+            <input type="text" id="direccion" maxlength="255">
+        </div>
+
+        <!-- NUEVO: tabla de detalle -->
+        <div class="campo-ancho">
+            <h3>Detalle del pedido</h3>
+
+            <div class="acciones-tabla">
+                <button type="button" id="agregar-fila">Agregar fila</button>
+                <button type="button" id="eliminar-fila">Eliminar fila</button>
+            </div>
+
+            <div class="tabla-detalle" id="contenedor-detalle">
+                <table>
+                    <thead>
+                    <tr>
+                        <th>Cantidad</th>
+                        <th>Producto</th>
+                        <th>Valor unitario</th>
+                        <th>Valor venta</th>
+                    </tr>
+                    </thead>
+                    <tbody id="cuerpo-detalle"></tbody>
+                </table>
+            </div>
+
+            <div class="total">
+                <label for="total">Total</label>
+                <input type="text" id="total" value="$0" disabled>
+            </div>
+        </div>
+
+        <div class="botones campo-ancho">
+            <button type="button" id="btn-borrar">Borrar</button>
+            <button type="submit">Enviar</button>
+        </div>
+    </form>
+
+    <p id="mensaje-pedido"></p>
+</main>
+
+<footer>
+    <p>© 2026 Despensa del Valle. Todos los derechos reservados.</p>
+</footer>
+
+<dialog id="modal-error">
+    <h2>Error en el formulario</h2>
+    <p>Completa correctamente los campos marcados en rojo.</p>
+    <button id="cerrar-error">Cerrar</button>
+</dialog>
+
+<dialog id="modal-borrar">
+    <h2>Borrar formulario</h2>
+    <p>¿Seguro que quieres borrar todos los datos ingresados?</p>
+    <button id="cancelar-borrar">Cancelar</button>
+    <button id="confirmar-borrar">Sí, borrar</button>
+</dialog>
+
+<script src="js/sesion.js"></script>
+<script src="js/datos.js"></script>
+<script src="js/pedidos.js"></script>
+</body>
+</html>

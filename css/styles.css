@@ -1,3 +1,104 @@
     h1 {
         color: green;
     }
+.form-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1rem 1.5rem;
+    max-width: 1200px;
+}
+
+.campo {
+    display: flex;
+    flex-direction: column;
+    gap: 0.3rem;
+}
+
+.campo-ancho {
+    grid-column: 1 / -1;
+}
+
+.campo input {
+    padding: 0.5rem;
+}
+
+.campo-error {
+    border: 2px solid red;
+    background-color: #fdecea;
+}
+
+@media (max-width: 700px) {
+    .form-grid {
+        grid-template-columns: 1fr;
+    }
+}
+.acciones-tabla {
+    display: flex;
+    gap: 0.5rem;
+    margin-bottom: 0.5rem;
+}
+
+.tabla-detalle table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+.tabla-detalle th,
+.tabla-detalle td {
+    padding: 0.4rem;
+    border-bottom: 1px solid #ccc;
+    text-align: left;
+}
+
+.tabla-detalle thead th {
+    background-color: #e8f2ec;
+    position: sticky;
+    top: 0;
+}
+
+.tabla-detalle input {
+    width: 100%;
+    padding: 0.4rem;
+}
+
+/* Cuando hay más de 10 filas aparece el scroll (RIU 4) */
+.tabla-detalle.con-scroll {
+    max-height: 360px;
+    overflow-y: auto;
+    border: 1px solid #ccc;
+}
+
+.selector {
+    position: relative;
+}
+
+.resultados {
+    position: absolute;
+    left: 0;
+    right: 0;
+    z-index: 5;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    background-color: white;
+    border: 1px solid #999;
+    max-height: 180px;
+    overflow-y: auto;
+}
+
+.resultados li {
+    padding: 0.4rem 0.6rem;
+    cursor: pointer;
+}
+
+.resultados li:hover {
+    background-color: #e8f2ec;
+}
+
+.total {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 0.5rem;
+    margin-top: 0.75rem;
+}
