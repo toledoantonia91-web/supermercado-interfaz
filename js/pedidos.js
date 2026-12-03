@@ -9,6 +9,7 @@ const campoTotal = document.getElementById("total");
 
 const FILAS_INICIALES = 5;
 const MAX_CANTIDAD = 100;
+let numeroEditando = null;
 
 /* ---------- Validación de los datos del cliente ---------- */
 
@@ -252,24 +253,33 @@ formulario.addEventListener("submit", function (evento) {
         return;
     }
 
-    const pedido = {
-        numero: siguienteNumeroPedido(),
-        nombre: document.getElementById("nombre").value.trim(),
-        run: document.getElementById("run").value.trim(),
-        telefono: document.getElementById("telefono").value.trim(),
-        correo: document.getElementById("correo").value.trim(),
-        direccion: document.getElementById("direccion").value.trim(),
-        detalle: recolectarDetalle(),
-        total: calcularTotal()
-    };
+      const pedido = {
+          numero: numeroEditando !== null ? numeroEditando : siguienteNumeroPedido(),
+          nombre: document.getElementById("nombre").value.trim(),
+          run: document.getElementById("run").value.trim(),
+          telefono: document.getElementById("telefono").value.trim(),
+          correo: document.getElementById("correo").value.trim(),
+          direccion: document.getElementById("direccion").value.trim(),
+          detalle: recolectarDetalle(),
+          total: calcularTotal()
+      };
 
-    const lista = obtenerPedidos();
-    lista.push(pedido);
-    guardarPedidos(lista);
+      const lista = obtenerPedidos();
+      const indice = lista.findIndex(function (p) { return p.numero === numeroEditando; });
 
-    formulario.reset();
-    reiniciarDetalle();
-    mensaje.textContent = "Pedido N° " + pedido.numero + " ingresado correctamente.";
+      if (numeroEditando !== null && indice !== -1) {
+          lista[indice] = pedido;
+      } else {
+          lista.push(pedido);
+      }
+      guardarPedidos(lista);
+
+      const accion = numeroEditando !== null ? "actualizado" : "ingresado";
+      numeroEditando = null;
+
+      formulario.reset();
+      reiniciarDetalle();
+      mensaje.textContent = "Pedido N° " + pedido.numero + " " + accion + " correctamente.";
 });
 
 document.getElementById("cerrar-error").addEventListener("click", function () {
@@ -286,6 +296,7 @@ document.getElementById("cancelar-borrar").addEventListener("click", function ()
 
 document.getElementById("confirmar-borrar").addEventListener("click", function () {
     formulario.reset();
+    numeroEditando = null;
     document.querySelectorAll(".campo-error").forEach(function (campo) {
         campo.classList.remove("campo-error");
     });
@@ -294,4 +305,43 @@ document.getElementById("confirmar-borrar").addEventListener("click", function (
     modalBorrar.close();
 });
 
+function cargarPedidoParaEditar() {
+    const numero = Number(sessionStorage.getItem("pedidoEditar"));
+    sessionStorage.removeItem("pedidoEditar"); // se usa una sola vez
+    if (!numero) return;
+
+    const pedido = obtenerPedidos().find(function (p) { return p.numero === numero; });
+    if (!pedido) return;
+
+    numeroEditando = numero;
+    document.getElementById("nombre").value = pedido.nombre;
+    document.getElementById("run").value = pedido.run;
+    document.getElementById("telefono").value = pedido.telefono;
+    document.getElementById("correo").value = pedido.correo;
+    document.getElementById("direccion").value = pedido.direccion;
+
+    cuerpoDetalle.innerHTML = "";
+    pedido.detalle.forEach(function (linea) {
+        const fila = crearFila();
+        fila.querySelector(".cantidad").value = linea.cantidad;
+        fila.querySelector(".producto").value = linea.producto;
+        fila.dataset.id = linea.idProducto;
+        fila.dataset.valor = linea.valorUnitario;
+        cuerpoDetalle.appendChild(fila);
+        recalcularFila(fila);
+    });
+
+    while (obtenerFilas().length < FILAS_INICIALES) {
+        cuerpoDetalle.appendChild(crearFila());
+    }
+    if (obtenerFilas().filter(esFilaVacia).length === 0) {
+        cuerpoDetalle.appendChild(crearFila());
+    }
+
+    recalcularTotal();
+    actualizarScroll();
+    mensaje.textContent = "Editando el pedido N° " + numero + ".";
+}
+
 reiniciarDetalle();
+cargarPedidoParaEditar();

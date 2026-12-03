@@ -60,7 +60,8 @@ document.getElementById("btn-editar").addEventListener("click", function () {
         mensajeLista.textContent = "Selecciona un pedido de la tabla antes de editar.";
         return;
     }
-    mensajeLista.textContent = "La edición la programamos en el siguiente paso.";
+    sessionStorage.setItem("pedidoEditar", numeroSeleccionado());
+    window.location.href = "pedidos.html";
 });
 
 document.getElementById("btn-eliminar").addEventListener("click", function () {
