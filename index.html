@@ -7,14 +7,16 @@
     <link rel="stylesheet" href="css/styles.css">
 </head>
 <body>
-    <header>
-        <h1>Despensa del Valle</h1>
-         <nav>
-             <a href="index.html">Home</a>
-         </nav>
-    </header>
+<header>
+    <h1>Despensa del Valle</h1>
+    <button type="button" id="btn-logout" hidden>Cerrar sesión</button>
+    <nav>
+        <ul id="menu"></ul>
+    </nav>
+</header>
 
-    <main>
+<main>
+    <section id="vista-login">
         <h2>Iniciar sesión</h2>
         <form id="form-login">
             <label for="usuario">Usuario</label>
@@ -26,15 +28,25 @@
             <button type="submit">Ingresar</button>
         </form>
         <p id="mensaje"></p>
-    </main>
+    </section>
 
-    <footer>
-        <p>© 2026 Despensa del Valle. Todos los derechos reservados.</p>
-    </footer>
-    <dialog id="modal-bloqueo">
-        <h2>Cuenta bloqueada</h2>
-        <p>Superaste los 3 intentos permitidos. Tu cuenta fue bloqueada.</p>
-        <button id="cerrar-modal">Cerrar</button>
-    </dialog>
-    <script src="js/login.js"></script>
+    <section id="vista-dashboard" hidden>
+        <h2 id="bienvenida"></h2>
+        <p>Elige una opción del menú para comenzar.</p>
+    </section>
+</main>
+
+<footer>
+    <p>© 2026 Despensa del Valle. Todos los derechos reservados.</p>
+</footer>
+
+<dialog id="modal-bloqueo">
+    <h2>Cuenta bloqueada</h2>
+    <p>Superaste los 3 intentos permitidos. Tu cuenta fue bloqueada.</p>
+    <button id="cerrar-modal">Cerrar</button>
+</dialog>
+
+<script src="js/sesion.js"></script>
+<script src="js/login.js"></script>
 </body>
+</html>

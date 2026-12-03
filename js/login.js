@@ -60,5 +60,17 @@ formulario.addEventListener("submit", function (evento) {
     }
 
     intentos[encontrado.usuario] = 0;
-    mensaje.textContent = "Bienvenido " + encontrado.nombre;
+    sessionStorage.setItem("sesion", JSON.stringify({
+        usuario: encontrado.usuario,
+        rol: encontrado.rol,
+        nombre: encontrado.nombre
+    }));
+    window.location.reload();
 });
+
+const sesion = obtenerSesion();
+if (sesion) {
+    document.getElementById("vista-login").hidden = true;
+    document.getElementById("vista-dashboard").hidden = false;
+    document.getElementById("bienvenida").textContent = "Bienvenido " + sesion.nombre;
+}
