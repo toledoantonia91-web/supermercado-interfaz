@@ -429,3 +429,18 @@ dialog button {
         padding: 1.5rem 1rem 2rem;
     }
 }
+#vista-login {
+    max-width: 420px;
+    margin: 2rem auto;
+}
+
+#vista-login h2 {
+    text-align: center;
+}
+
+#vista-login #mensaje {
+    text-align: center;
+}
+footer {
+    text-align: center;
+}
