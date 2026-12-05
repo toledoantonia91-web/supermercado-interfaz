@@ -49,3 +49,11 @@ function siguienteNumeroPedido() {
     localStorage.setItem("ultimoPedido", numero);
     return numero;
 }
+function guardarProductos(lista) {
+    localStorage.setItem("productos", JSON.stringify(lista));
+}
+
+// Un producto con cantidad 0 queda deshabilitado automáticamente (RIU 6)
+function estadoReal(producto) {
+    return producto.cantidad === 0 ? "Deshabilitado" : producto.estado;
+}
