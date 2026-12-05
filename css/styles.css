@@ -122,3 +122,12 @@
 .tabla-lista thead th {
     background-color: #e8f2ec;
 }
+.nota {
+    margin: 0;
+    font-size: 0.85rem;
+    color: #555;
+}
+
+.campo select {
+    padding: 0.5rem;
+}

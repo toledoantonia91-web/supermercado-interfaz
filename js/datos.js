@@ -57,3 +57,24 @@ function guardarProductos(lista) {
 function estadoReal(producto) {
     return producto.cantidad === 0 ? "Deshabilitado" : producto.estado;
 }
+function siguienteIdProducto() {
+    const ids = obtenerProductos().map(function (p) { return p.id; });
+    return ids.length ? Math.max.apply(null, ids) + 1 : 1;
+}
+
+// Guarda qué productos se han usado alguna vez en un pedido (aunque el pedido se borre)
+function registrarUsoProductos(detalle) {
+    const usados = JSON.parse(localStorage.getItem("productosUsados")) || [];
+    detalle.forEach(function (linea) {
+        if (!usados.includes(linea.idProducto)) usados.push(linea.idProducto);
+    });
+    localStorage.setItem("productosUsados", JSON.stringify(usados));
+}
+
+function productoEnUso(id) {
+    const usados = JSON.parse(localStorage.getItem("productosUsados")) || [];
+    if (usados.includes(id)) return true;
+    return obtenerPedidos().some(function (pedido) {
+        return pedido.detalle.some(function (linea) { return linea.idProducto === id; });
+    });
+}

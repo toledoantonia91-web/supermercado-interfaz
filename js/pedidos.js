@@ -273,6 +273,7 @@ formulario.addEventListener("submit", function (evento) {
           lista.push(pedido);
       }
       guardarPedidos(lista);
+          registrarUsoProductos(pedido.detalle);
 
       const accion = numeroEditando !== null ? "actualizado" : "ingresado";
       numeroEditando = null;
