@@ -1,11 +1,233 @@
-    h1 {
-        color: green;
-    }
+/* ==========================================================================
+   styles.css - Despensa del Valle
+   ========================================================================== */
+
+:root {
+    --verde: #1e6b43;
+    --verde-oscuro: #134a2e;
+    --verde-claro: #e8f2ec;
+    --amarillo: #f2b705;
+    --tinta: #17221c;
+    --tinta-suave: #4b5a52;
+    --fondo: #f5f8f6;
+    --borde: #cfd9d3;
+    --error: #b42318;
+    --error-fondo: #fdecea;
+}
+
+*, *::before, *::after {
+    box-sizing: border-box;
+}
+
+[hidden] {
+    display: none !important;
+}
+
+body {
+    margin: 0;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    font-family: "Segoe UI", system-ui, -apple-system, Arial, sans-serif;
+    line-height: 1.5;
+    color: var(--tinta);
+    background-color: var(--fondo);
+}
+
+/* ---------- HEAD: logo, cerrar sesión y menú ---------- */
+
+header {
+    position: sticky;
+    top: 0;
+    z-index: 20;
+    display: grid;
+    grid-template-columns: 1fr auto;
+    grid-template-areas:
+        "marca sesion"
+        "menu menu";
+    align-items: center;
+    gap: 0.75rem 1rem;
+    padding: 0.75rem max(1.5rem, calc((100vw - 1200px) / 2));
+    background-color: white;
+    border-bottom: 1px solid var(--borde);
+}
+
+header h1 {
+    grid-area: marca;
+    margin: 0;
+    font-size: 1.5rem;
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+}
+
+/* El logo se dibuja a la izquierda del nombre (RIU 1) */
+header h1::before {
+    content: "";
+    width: 44px;
+    height: 44px;
+    flex-shrink: 0;
+    background: url("../assets/logo.svg") center / contain no-repeat;
+}
+
+#btn-logout {
+    grid-area: sesion;
+}
+
+header nav {
+    grid-area: menu;
+}
+
+header nav ul {
+    list-style: none;
+    margin: 0;
+    padding: 0.25rem;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.25rem;
+    background-color: var(--verde);
+    border-radius: 8px;
+}
+
+header nav a {
+    display: block;
+    padding: 0.5rem 1rem;
+    color: white;
+    font-weight: 600;
+    text-decoration: none;
+    border-radius: 6px;
+}
+
+header nav a:hover {
+    background-color: var(--verde-oscuro);
+}
+
+/* ---------- BODY ---------- */
+
+main {
+    flex: 1;
+    width: 100%;
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 2rem 1.5rem 3rem;
+}
+
+main h2 {
+    margin-top: 0;
+    font-size: 1.75rem;
+}
+
+main h3 {
+    margin-bottom: 0.5rem;
+}
+
+main p[id^="mensaje"] {
+    min-height: 1.5em;
+    font-weight: 600;
+}
+
+/* ---------- FOOT ---------- */
+
+footer {
+    padding: 1.25rem max(1.5rem, calc((100vw - 1200px) / 2));
+    background-color: var(--tinta);
+    color: #d5e0da;
+}
+
+footer p {
+    margin: 0;
+    font-size: 0.9rem;
+}
+
+/* ---------- Botones ---------- */
+
+button {
+    font: inherit;
+    font-weight: 600;
+    padding: 0.55rem 1.2rem;
+    border: 2px solid var(--verde);
+    border-radius: 8px;
+    background-color: var(--verde);
+    color: white;
+    cursor: pointer;
+}
+
+button:hover:not(:disabled) {
+    background-color: var(--verde-oscuro);
+    border-color: var(--verde-oscuro);
+}
+
+button:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+/* Botones secundarios (contorno) */
+#btn-logout,
+#btn-borrar,
+#btn-volver,
+#agregar-fila,
+#eliminar-fila,
+#cancelar-borrar,
+#cancelar-eliminar,
+#cancelar-volver {
+    background-color: white;
+    color: var(--verde);
+}
+
+#btn-logout:hover:not(:disabled),
+#btn-borrar:hover:not(:disabled),
+#btn-volver:hover:not(:disabled),
+#agregar-fila:hover:not(:disabled),
+#eliminar-fila:hover:not(:disabled),
+#cancelar-borrar:hover:not(:disabled),
+#cancelar-eliminar:hover:not(:disabled),
+#cancelar-volver:hover:not(:disabled) {
+    background-color: var(--verde-claro);
+    color: var(--verde-oscuro);
+}
+
+.botones,
+.acciones-tabla {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+}
+
+.acciones-tabla {
+    margin: 0.75rem 0;
+}
+
+/* ---------- Login ---------- */
+
+#form-login {
+    display: grid;
+    gap: 0.4rem;
+    max-width: 420px;
+    padding: 1.5rem;
+    background-color: white;
+    border: 1px solid var(--borde);
+    border-radius: 8px;
+}
+
+#form-login label {
+    font-weight: 600;
+}
+
+#form-login input {
+    padding: 0.6rem 0.75rem;
+    margin-bottom: 0.5rem;
+    font: inherit;
+    border: 1px solid var(--borde);
+    border-radius: 8px;
+}
+
+/* ---------- Formularios (ancho completo, 2 columnas) ---------- */
+
 .form-grid {
     display: grid;
-    grid-template-columns: 1fr 1fr;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 1rem 1.5rem;
-    max-width: 1200px;
 }
 
 .campo {
@@ -14,59 +236,95 @@
     gap: 0.3rem;
 }
 
+.campo label {
+    font-weight: 600;
+}
+
 .campo-ancho {
     grid-column: 1 / -1;
 }
 
-.campo input {
-    padding: 0.5rem;
+.campo input,
+.campo select {
+    padding: 0.6rem 0.75rem;
+    font: inherit;
+    background-color: white;
+    border: 1px solid var(--borde);
+    border-radius: 8px;
+}
+
+.campo input:disabled,
+.campo select:disabled {
+    background-color: #eef2ef;
+    color: var(--tinta-suave);
 }
 
 .campo-error {
-    border: 2px solid red;
-    background-color: #fdecea;
+    border: 2px solid var(--error) !important;
+    background-color: var(--error-fondo) !important;
 }
 
-@media (max-width: 700px) {
-    .form-grid {
-        grid-template-columns: 1fr;
-    }
-}
-.acciones-tabla {
-    display: flex;
-    gap: 0.5rem;
-    margin-bottom: 0.5rem;
+.nota {
+    margin: 0;
+    font-size: 0.85rem;
+    color: var(--tinta-suave);
 }
 
+/* ---------- Tablas ---------- */
+
+.tabla-lista,
+.tabla-detalle {
+    overflow-x: auto;
+    background-color: white;
+    border: 1px solid var(--borde);
+    border-radius: 8px;
+}
+
+.tabla-lista table,
 .tabla-detalle table {
     width: 100%;
     border-collapse: collapse;
 }
 
+.tabla-lista th,
+.tabla-lista td,
 .tabla-detalle th,
 .tabla-detalle td {
-    padding: 0.4rem;
-    border-bottom: 1px solid #ccc;
+    padding: 0.5rem 0.75rem;
+    border-bottom: 1px solid var(--borde);
     text-align: left;
 }
 
+.tabla-lista thead th,
 .tabla-detalle thead th {
-    background-color: #e8f2ec;
+    background-color: var(--verde-claro);
+}
+
+.tabla-detalle thead th {
     position: sticky;
     top: 0;
 }
 
 .tabla-detalle input {
     width: 100%;
-    padding: 0.4rem;
+    padding: 0.4rem 0.5rem;
+    font: inherit;
+    border: 1px solid var(--borde);
+    border-radius: 6px;
 }
 
-/* Cuando hay más de 10 filas aparece el scroll (RIU 4) */
+.tabla-detalle input:disabled {
+    background-color: #eef2ef;
+    color: var(--tinta-suave);
+}
+
+/* Con más de 10 filas aparece el scroll (RIU 4) */
 .tabla-detalle.con-scroll {
     max-height: 360px;
     overflow-y: auto;
-    border: 1px solid #ccc;
 }
+
+/* ---------- Buscador de productos ---------- */
 
 .selector {
     position: relative;
@@ -76,23 +334,24 @@
     position: absolute;
     left: 0;
     right: 0;
-    z-index: 5;
+    z-index: 10;
     margin: 0;
     padding: 0;
     list-style: none;
-    background-color: white;
-    border: 1px solid #999;
     max-height: 180px;
     overflow-y: auto;
+    background-color: white;
+    border: 1px solid var(--tinta-suave);
+    border-radius: 6px;
 }
 
 .resultados li {
-    padding: 0.4rem 0.6rem;
+    padding: 0.45rem 0.75rem;
     cursor: pointer;
 }
 
 .resultados li:hover {
-    background-color: #e8f2ec;
+    background-color: var(--verde-claro);
 }
 
 .total {
@@ -101,36 +360,72 @@
     justify-content: flex-end;
     gap: 0.5rem;
     margin-top: 0.75rem;
-}
-.tabla-lista {
-    overflow-x: auto;
-    max-width: 1200px;
+    font-weight: 600;
 }
 
-.tabla-lista table {
-    width: 100%;
-    border-collapse: collapse;
+.total input {
+    padding: 0.5rem 0.75rem;
+    font: inherit;
+    text-align: right;
+    border: 1px solid var(--borde);
+    border-radius: 8px;
+    background-color: #eef2ef;
 }
 
-.tabla-lista th,
-.tabla-lista td {
-    padding: 0.5rem;
-    border-bottom: 1px solid #ccc;
-    text-align: left;
+/* ---------- Modales ---------- */
+
+dialog {
+    width: min(92vw, 460px);
+    padding: 1.5rem;
+    border: 0;
+    border-top: 6px solid var(--amarillo);
+    border-radius: 8px;
+    color: var(--tinta);
 }
 
-.tabla-lista thead th {
-    background-color: #e8f2ec;
-}
-.nota {
-    margin: 0;
-    font-size: 0.85rem;
-    color: #555;
+dialog::backdrop {
+    background-color: rgba(23, 34, 28, 0.55);
 }
 
-.campo select {
-    padding: 0.5rem;
+dialog h2 {
+    margin-top: 0;
+    font-size: 1.25rem;
 }
-.campo select {
-    padding: 0.5rem;
+
+dialog button {
+    margin-right: 0.5rem;
+}
+
+#modal-error,
+#modal-bloqueo {
+    border-top-color: var(--error);
+}
+
+/* ---------- Responsivo ---------- */
+
+@media (max-width: 700px) {
+    header {
+        position: static;
+        grid-template-columns: 1fr;
+        grid-template-areas:
+            "marca"
+            "sesion"
+            "menu";
+    }
+
+    header h1 {
+        font-size: 1.25rem;
+    }
+
+    #btn-logout {
+        justify-self: start;
+    }
+
+    .form-grid {
+        grid-template-columns: 1fr;
+    }
+
+    main {
+        padding: 1.5rem 1rem 2rem;
+    }
 }
