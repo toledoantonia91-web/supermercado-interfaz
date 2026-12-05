@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Procesamiento de Pedido - Despensa del Valle</title>
+    <link rel="stylesheet" href="css/styles.css">
+</head>
+<body data-rol="admin">
+<header>
+    <h1>Despensa del Valle</h1>
+    <button type="button" id="btn-logout" hidden>Cerrar sesión</button>
+    <nav>
+        <ul id="menu"></ul>
+    </nav>
+</header>
+
+<main>
+    <h2>Procesamiento de Pedido</h2>
+
+    <!-- PASO 1: listado -->
+    <section id="paso-1">
+        <h3>Paso 1: elige un pedido</h3>
+
+        <div class="tabla-lista">
+            <table>
+                <thead>
+                <tr>
+                    <th></th>
+                    <th>Número pedido</th>
+                    <th>Nombre completo</th>
+                    <th>Correo</th>
+                    <th>Teléfono</th>
+                    <th>Total</th>
+                    <th>Estado</th>
+                </tr>
+                </thead>
+                <tbody id="cuerpo-pedidos"></tbody>
+            </table>
+        </div>
+
+        <div class="acciones-tabla">
+            <button type="button" id="btn-procesar">Procesar</button>
+        </div>
+        <p id="mensaje-lista"></p>
+    </section>
+
+    <!-- PASO 2: visto bueno -->
+    <section id="paso-2" hidden>
+        <h3 id="titulo-paso-2">Paso 2: visto bueno</h3>
+
+        <div class="form-grid">
+            <div class="campo">
+                <label for="v-nombre">Nombre completo</label>
+                <input type="text" id="v-nombre" disabled>
+            </div>
+            <div class="campo">
+                <label for="v-run">RUN</label>
+                <input type="text" id="v-run" disabled>
+            </div>
+            <div class="campo">
+                <label for="v-telefono">Teléfono</label>
+                <input type="text" id="v-telefono" disabled>
+            </div>
+            <div class="campo">
+                <label for="v-correo">Correo electrónico</label>
+                <input type="text" id="v-correo" disabled>
+            </div>
+            <div class="campo campo-ancho">
+                <label for="v-direccion">Dirección</label>
+                <input type="text" id="v-direccion" disabled>
+            </div>
+
+            <div class="campo-ancho">
+                <h3>Detalle del pedido</h3>
+                <div class="tabla-lista">
+                    <table>
+                        <thead>
+                        <tr>
+                            <th>Cantidad</th>
+                            <th>Producto</th>
+                            <th>Valor unitario</th>
+                            <th>Valor venta</th>
+                        </tr>
+                        </thead>
+                        <tbody id="cuerpo-detalle"></tbody>
+                    </table>
+                </div>
+                <div class="total">
+                    <label for="v-total">Total</label>
+                    <input type="text" id="v-total" disabled>
+                </div>
+            </div>
+
+            <div class="campo">
+                <label for="vb">V.B.</label>
+                <select id="vb">
+                    <option value="">Selecciona...</option>
+                    <option value="Sí">Sí</option>
+                    <option value="No">No</option>
+                    <option value="Pendiente">Pendiente</option>
+                </select>
+            </div>
+
+            <div class="campo">
+                <label for="enviar">Enviar</label>
+                <select id="enviar" disabled>
+                    <option value="">Selecciona...</option>
+                    <option value="Producción">Producción</option>
+                    <option value="Bodega">Bodega</option>
+                </select>
+            </div>
+
+            <div class="botones campo-ancho">
+                <button type="button" id="btn-volver">Volver</button>
+                <button type="button" id="btn-aceptar" disabled>Aceptar</button>
+            </div>
+        </div>
+    </section>
+</main>
+
+<footer>
+    <p>© 2026 Despensa del Valle. Todos los derechos reservados.</p>
+</footer>
+
+<dialog id="modal-exito">
+    <h2>Pedido procesado</h2>
+    <p id="texto-exito">El pedido fue procesado correctamente.</p>
+    <button id="cerrar-exito">Aceptar</button>
+</dialog>
+
+<script src="js/sesion.js"></script>
+<script src="js/datos.js"></script>
+<script src="js/procesamiento.js"></script>
+</body>
+</html>
